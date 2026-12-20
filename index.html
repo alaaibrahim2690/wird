@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ورد — قرآن ومواقيت وأذكار</title>
+<meta name="theme-color" content="#06110d">
+<meta name="description" content="راديو قرآن، المصحف كامل استماع وتحميل، تحفيظ، أذكار، ومواقيت الصلاة في المنصورة.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ورد">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#06110d; --bg2:#0a1a14; --card:#050b08; --card2:#081310;
+  --gold:#c9a24a; --gold-2:#e3c27c; --gold-dim:rgba(201,162,74,.26);
+  --line:rgba(201,162,74,.34); --mint:#35d39b; --text:#efe7d3; --muted:#8d9c93;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+[data-theme="day"]{
+  --bg:#efe6d2; --bg2:#f7f0df; --card:#fdf8ec; --card2:#f4ecd9;
+  --gold:#9a7626; --gold-2:#7d5f1e; --gold-dim:rgba(154,118,38,.2);
+  --line:rgba(122,94,32,.34); --mint:#0d8a62; --text:#22332b; --muted:#6d7c72;
+  --shadow:0 10px 24px rgba(90,70,30,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--bg2) 0%, var(--bg) 55%, #030a07 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:"Noto Kufi Arabic","Noto Naskh Arabic","Segoe UI",system-ui,-apple-system,"Tahoma",sans-serif;
+  min-height:100dvh;
+  overscroll-behavior-y:contain;
+}
+[data-theme="day"] body{background:radial-gradient(120% 60% at 50% 0%, #fbf5e6 0%, var(--bg) 60%, #e6dcc5 100%)}
+.app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px}
+.brand{color:var(--gold-2);font-size:19px;font-weight:700;letter-spacing:3px}
+.icon-btn{background:none;border:0;color:var(--gold-2);padding:6px;display:grid;place-items:center;opacity:.9}
+.icon-btn:active{opacity:.6}
+
+/* ---------- generic ---------- */
+.view{flex:1;padding:2px 14px 150px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.card + .card{margin-top:14px}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 10px}
+.sec-title h2{font-size:14px;margin:0;color:var(--gold-2);font-weight:600;letter-spacing:.4px}
+.sec-title span{font-size:11.5px;color:var(--muted)}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:10px}
+.spread{display:flex;align-items:center;justify-content:space-between}
+.pill{border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--text)}
+.pill.gold{background:linear-gradient(180deg,#ecd08c,#c9a24a);border-color:transparent;color:#1c1408;box-shadow:0 6px 16px rgba(201,162,74,.22)}
+.pill:active{transform:scale(.98)}
+.small-btn{border:1px solid var(--line);background:var(--card2);color:var(--gold-2);border-radius:10px;padding:7px 12px;font-size:12px}
+.small-btn.on{background:linear-gradient(180deg,#ecd08c,#c9a24a);color:#1c1408;border-color:transparent}
+
+/* ---------- radio card ---------- */
+.radio-card{position:relative;padding:14px 14px 16px}
+.card-head{display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px}
+.card-head .head-title{color:var(--gold-2);font-size:12.5px;letter-spacing:2.5px;font-weight:600}
+.card-head .dot{position:absolute;inset-inline-start:0;width:8px;height:8px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 40% 35%,#e3c27c,#8a6d2f)}
+.grille{height:76px;border:1px solid var(--line);border-radius:12px;background-color:#030805;
+  background-image:radial-gradient(circle at center, rgba(201,162,74,.42) .9px, transparent 1.15px);
+  background-size:7px 7px;background-position:center;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.85)}
+.tuner{position:relative;height:58px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#040a07;overflow:hidden}
+[data-theme="day"] .tuner,[data-theme="day"] .grille{background-color:#efe6d2}
+.tuner-scale{position:absolute;inset-inline:14px;top:30px;height:12px;
+  background-image:repeating-linear-gradient(to left, var(--gold-dim) 0 1px, transparent 1px 9px);background-repeat:repeat-x}
+.tuner-scale:after{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:var(--line)}
+.tuner-nums{position:absolute;inset-inline:10px;top:12px;display:flex;justify-content:space-between;color:var(--gold);font-size:9.5px;opacity:.85;direction:ltr}
+.tuner-mhz{position:absolute;inset-inline-start:8px;bottom:4px;color:var(--gold);font-size:8.5px;opacity:.7}
+.needle{position:absolute;top:6px;bottom:6px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,#ff6a2b,#ffc061);box-shadow:0 0 8px rgba(255,110,40,.8);
+  transition:left .35s ease}
+.station-panel{display:flex;align-items:center;gap:8px;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card2)}
+.station-name{flex:1;text-align:center;color:var(--mint);font-size:19px;font-weight:700;letter-spacing:.3px;min-height:26px}
+.station-sub{text-align:center;color:var(--muted);font-size:11px;margin-top:2px}
+.menu-btn{background:none;border:0;color:var(--gold-2);padding:4px 2px;display:grid;gap:3px}
+.menu-btn i{display:block;width:15px;height:1.5px;background:currentColor;border-radius:2px}
+
+.deck{display:grid;grid-template-columns:62px 1fr 62px;align-items:center;gap:6px;margin-top:18px}
+.knob-wrap{display:flex;flex-direction:column;align-items:center;gap:7px}
+.knob{width:56px;height:56px;border-radius:50%;position:relative;border:1px solid var(--line);
+  background:radial-gradient(circle at 35% 30%,#2c2b23,#0a0a08 72%);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.9),0 3px 8px rgba(0,0,0,.6);touch-action:none}
+.knob:before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(201,162,74,.18)}
+.knob .line{position:absolute;left:50%;top:7px;width:2px;height:14px;margin-left:-1px;background:var(--gold-2);border-radius:2px;transform-origin:50% 21px;transition:transform .12s linear}
+.knob-label{font-size:9px;color:var(--gold);opacity:.9}
+.platter{position:relative;width:172px;height:172px;margin:0 auto;display:grid;place-items:center}
+.record{width:158px;height:158px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:repeating-radial-gradient(circle at 50% 50%, #17160f 0 1.5px, #0a0a07 1.5px 4px);
+  border:1px solid rgba(201,162,74,.3);box-shadow:0 12px 26px rgba(0,0,0,.65),inset 0 0 0 6px rgba(0,0,0,.35)}
+.record.spin{animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.play-btn{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 34%,#f0d99a,#b8912f);color:#1b1305;
+  box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.play-btn svg{width:18px;height:18px}
+.arm{position:absolute;top:-4px;inset-inline-start:6px;width:74px;height:120px;pointer-events:none;transition:transform .5s ease;transform-origin:14px 14px}
+.arm.off{transform:rotate(-16deg)}
+.deck-nav{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.deck-nav button{width:52px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--gold-2);display:grid;place-items:center}
+.deck-nav button:active{background:rgba(201,162,74,.14)}
+.pills{display:flex;gap:10px;justify-content:center;margin:16px 0 0}
+.note{border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--muted);font-size:12.5px;line-height:2;margin:16px 0 0;background:rgba(255,255,255,.012)}
+.note b{color:var(--gold-2);font-weight:600}
+
+/* ---------- prayer ---------- */
+.prayer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.prayer-city{color:var(--gold-2);font-size:13px;font-weight:600}
+.prayer-hijri{color:var(--muted);font-size:11px}
+.prayer-next{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card2)}
+.prayer-next .pn-name{color:var(--mint);font-size:16px;font-weight:700}
+.prayer-next .pn-time{color:var(--gold-2);font-size:18px;font-weight:700}
+.prayer-next .pn-left{color:var(--muted);font-size:11px}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.time-cell{border:1px solid rgba(201,162,74,.16);border-radius:12px;padding:9px 6px;text-align:center}
+.time-cell.active{border-color:var(--gold);background:rgba(201,162,74,.1)}
+.time-cell .tc-name{font-size:11px;color:var(--muted)}
+.time-cell .tc-time{font-size:13px;color:var(--gold-2);font-weight:600;margin-top:3px}
+
+/* ---------- lists ---------- */
+.list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.list-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(201,162,74,.12);background:none;border-inline:0;border-top:0;width:100%;text-align:start;color:var(--text)}
+.list-item:last-child{border-bottom:0}
+.list-item:active{background:rgba(201,162,74,.08)}
+.num{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11.5px;color:var(--gold-2);border:1px solid var(--line);flex:none}
+.li-main{flex:1;min-width:0}
+.li-title{display:block;font-size:14px;font-weight:600}
+.li-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.li-action{color:var(--gold-2);font-size:11px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:transparent}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:13px;margin-bottom:12px}
+.search::placeholder{color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12px;background:transparent;color:var(--muted)}
+.chip.on{background:linear-gradient(180deg,#ecd08c,#c9a24a);color:#1c1408;border-color:transparent;font-weight:600}
+
+/* ---------- reader ---------- */
+.reader-top{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.reader-title{flex:1;text-align:center;color:var(--gold-2);font-size:15px;font-weight:700}
+.bismillah{text-align:center;color:var(--gold-2);font-size:17px;margin:10px 0 16px;font-family:"Noto Naskh Arabic","Amiri",serif}
+.ayah{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:22px;line-height:2.15;text-align:justify;direction:rtl;margin:0 0 12px;color:var(--text)}
+.ayah .an{margin-inline-start:6px;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);color:var(--gold-2);font-size:11px;font-family:system-ui,sans-serif;margin-inline-start:4px;vertical-align:middle}
+.ayah.playing{color:var(--mint)}
+.reader-bar{position:sticky;bottom:0;display:flex;gap:8px;justify-content:center;padding:10px 0 4px;background:linear-gradient(180deg,transparent,var(--bg) 60%)}
+
+/* ---------- adhkar ---------- */
+.dhikr{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--card)}
+.dhikr p{margin:0 0 12px;font-size:15px;line-height:2;font-family:"Noto Naskh Arabic","Amiri",serif}
+.dhikr .dh-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dhikr .dh-src{font-size:10.5px;color:var(--muted)}
+.counter{min-width:64px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--gold-2);font-size:14px;font-weight:700;display:grid;place-items:center}
+.counter.done{background:linear-gradient(180deg,#ecd08c,#c9a24a);color:#1c1408;border-color:transparent}
+
+/* ---------- hadith ---------- */
+.hadith{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--card)}
+.hadith p{margin:0;font-size:14.5px;line-height:2;font-family:"Noto Naskh Arabic","Amiri",serif}
+.hadith .h-src{margin-top:10px;font-size:10.5px;color:var(--gold);opacity:.9}
+
+/* ---------- mini player ---------- */
+.mini{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:0 10px;z-index:40}
+.mini.hidden{display:none}
+.mini-inner{display:flex;align-items:center;gap:10px;background:rgba(8,19,14,.97);border:1px solid var(--line);border-radius:14px;padding:9px 12px;box-shadow:0 -6px 24px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+[data-theme="day"] .mini-inner{background:rgba(253,248,236,.98)}
+.mini-meta{flex:1;min-width:0}
+.mini-title{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-sub{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini button{background:none;border:0;color:var(--gold-2);display:grid;place-items:center;padding:6px}
+.progress{height:3px;background:rgba(201,162,74,.2);border-radius:3px;margin-top:6px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--gold-2);transition:width .2s linear}
+
+/* ---------- tabbar ---------- */
+.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;z-index:50;
+  display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:8px 6px calc(14px + env(safe-area-inset-bottom));
+  background:rgba(4,10,7,.97);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+[data-theme="day"] .tabbar{background:rgba(250,244,231,.98)}
+.tab{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:9px;padding:2px 0;line-height:1.1}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tab.active{color:var(--gold-2)}
+.toast{position:fixed;bottom:calc(120px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(10,22,17,.97);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:12.5px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none;max-width:88vw;text-align:center}
+.toast.show{opacity:1}
+.empty{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 10px;line-height:2}
+.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,rgba(201,162,74,.08),rgba(201,162,74,.18),rgba(201,162,74,.08));background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.small-btn svg,.li-action svg,.num svg,.deck-nav svg,.mini button svg{display:block}
+.foot{margin:26px 4px 0;color:var(--muted);font-size:10.5px;line-height:2;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع" data-act="theme">
+      <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+      </svg>
+    </button>
+    <div class="brand">ورد</div>
+  </header>
+  <main class="view" id="view"></main>
+  <div class="mini hidden" id="mini"></div>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<audio id="audio" preload="none" playsinline></audio>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
