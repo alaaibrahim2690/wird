@@ -38,6 +38,29 @@ let nowPlaying = null;
 const AUDIO_CACHE = 'wird-audio-v1';
 const TEXT_CACHE = 'wird-text-v1';
 
+/* ---- تخزين التلاوات على الجهاز (IndexedDB) ---- */
+let _db = null;
+function db() {
+  return new Promise((res, rej) => {
+    if (_db) return res(_db);
+    const r = indexedDB.open('wird-audio', 1);
+    r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains('files')) d.createObjectStore('files'); };
+    r.onsuccess = () => { _db = r.result; res(_db); };
+    r.onerror = () => rej(r.error);
+  });
+}
+function idbReq(mode, fn) {
+  return db().then(d => new Promise((res, rej) => {
+    const tx = d.transaction('files', mode);
+    const rq = fn(tx.objectStore('files'));
+    tx.oncomplete = () => res(rq && rq.result);
+    tx.onerror = () => rej(tx.error);
+  }));
+}
+const idbGet = k => idbReq('readonly', s => s.get(k));
+const idbPut = (k, v) => idbReq('readwrite', s => s.put(v, k));
+const idbDel = k => idbReq('readwrite', s => s.delete(k));
+
 function setAudioSrc(url) {
   if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null; }
   audio.src = url;
@@ -58,8 +81,8 @@ async function playSurah(ri, n, autoplay = true) {
   const rec = RECITERS[ri];
   nowPlaying = { kind: 'surah', title: 'سورة ' + SURAHS[n - 1][1], sub: rec.name, surah: n, reciter: ri, url };
   try {
-    const hit = await caches.match(url);
-    if (hit) { objUrl = URL.createObjectURL(await hit.blob()); audio.src = objUrl; }
+    const blob = await idbGet(url);
+    if (blob) { objUrl = URL.createObjectURL(blob); audio.src = objUrl; }
     else audio.src = url;
   } catch (e) { audio.src = url; }
   if (autoplay) { try { await audio.play(); } catch (e) { toast('تعذر التشغيل'); } }
@@ -419,8 +442,7 @@ async function downloadSurah(ri, n) {
       if (total) { dl[url].p = got / total; paintDl(url); }
     }
     const blob = new Blob(chunks, { type: 'audio/mpeg' });
-    const cache = await caches.open(AUDIO_CACHE);
-    await cache.put(url, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(blob.size) } }));
+    await idbPut(url, blob);
     state.downloads[url] = { surah: n, reciter: ri, size: blob.size, name: 'سورة ' + SURAHS[n - 1][1] + ' · ' + RECITERS[ri].name };
     store.set('downloads', state.downloads);
     delete dl[url];
@@ -433,7 +455,7 @@ async function downloadSurah(ri, n) {
   }
 }
 async function deleteDownload(url) {
-  try { const c = await caches.open(AUDIO_CACHE); await c.delete(url); } catch (e) {}
+  try { await idbDel(url); } catch (e) {}
   delete state.downloads[url];
   store.set('downloads', state.downloads);
   toast('اتمسحت من الجهاز');
@@ -678,8 +700,8 @@ function sheetStations() {
 async function playCached(url, name, sub) {
   nowPlaying = { kind: 'surah', title: name, sub: sub, url: url, reciter: state.reciter, surah: (state.downloads[url] || {}).surah || 1 };
   try {
-    const hit = await caches.match(url);
-    if (hit) { if (objUrl) URL.revokeObjectURL(objUrl); objUrl = URL.createObjectURL(await hit.blob()); audio.src = objUrl; }
+    const blob = await idbGet(url);
+    if (blob) { if (objUrl) URL.revokeObjectURL(objUrl); objUrl = URL.createObjectURL(blob); audio.src = objUrl; }
     else audio.src = url;
   } catch (e) { audio.src = url; }
   audio.play().catch(() => toast('تعذر التشغيل'));
@@ -743,8 +765,7 @@ document.addEventListener('click', async e => {
       await loadTimings(true); render(); toast('اتحفظت المدينة: ' + state.city); break;
     }
     case 'clearDownloads': {
-      const c = await caches.open(AUDIO_CACHE);
-      for (const u of Object.keys(state.downloads)) await c.delete(u);
+      for (const u of Object.keys(state.downloads)) { try { await idbDel(u); } catch (e) {} }
       state.downloads = {}; store.set('downloads', {}); toast('اتمسحت كل التحميلات'); render(); break;
     }
     case 'install': {
